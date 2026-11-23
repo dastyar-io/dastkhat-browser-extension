@@ -30,22 +30,26 @@ mark{background:#ffe27a;border-radius:4px;padding:0 3px}
 .chip{background:#fff;border:1px solid #eadad7;border-radius:999px;padding:10px 22px;font-size:19px;font-weight:500}
 """
 slides = {
-"1-persian-mode": ("متن فارسی، <b>راست‌چین و خوانا</b> در هر سایت", "جهت متن و فونت فارسی را با یک کلیک درست کنید", """
+"1-persian-mode": ("هر صفحه‌ای، <b>خوانا و راست‌چین</b>", "فونت فارسی و جهت درست، روی همین صفحه", """
 <div class="win" style="right:64px;width:540px;height:400px"><div class="tag bad" style="right:24px">بدون دستخط</div><div class="bar"><i></i><i></i><i></i><span>example.com/blog</span></div>
 <div class="body ltr" style="direction:ltr;text-align:left">دستخط وب را برای خواندن و نوشتن فارسی راحت می‌کند. وقتی متن فارسی در یک صفحه‌ی انگلیسی باشد، جهت و فونت آن به هم می‌ریزد (۱۲۳).<br><br>Mixed text is hard to read.</div></div>
 <div class="win" style="left:64px;width:540px;height:400px;border:2px solid #e34234"><div class="tag good" style="right:24px">با دستخط</div><div class="bar"><i></i><i></i><i></i><span>example.com/blog</span></div>
 <div class="body">دستخط وب را برای خواندن و نوشتن فارسی راحت می‌کند. با حالت فارسی، جهت متن راست‌چین می‌شود و فونت فارسی روی آن اعمال می‌شود (۱۲۳).<br><br><span style="direction:ltr;display:inline-block;font-family:Arial">Mixed text stays readable.</span></div></div>"""),
-"2-highlights": ("متن مهم را <b>هایلایت کنید</b>", "هایلایت‌ها ذخیره می‌شوند و هنگام بازگشت به صفحه سر جای خود هستند", """
+"2-one-switch": ("روشن برای <b>همین سایت</b>، یا برای همه‌جا", "یک کلید. بدون فهرست تنظیمات.", """
+<div class="win" style="right:360px;left:360px;height:400px"><div class="bar"><i></i><i></i><i></i><span>chatgpt.com</span></div>
+<div class="body" style="text-align:center;padding-top:48px"><div style="font-size:28px;font-weight:700;margin-bottom:28px">حالت فارسی</div>
+<div style="display:inline-flex;align-items:center;gap:16px;background:#fbf6f5;border:1px solid #eadad7;border-radius:999px;padding:14px 28px"><span style="width:52px;height:30px;background:#e34234;border-radius:999px;position:relative"><span style="position:absolute;top:3px;left:25px;width:24px;height:24px;background:#fff;border-radius:50%"></span></span><b>روشن برای این سایت</b></div>
+<div class="chips" style="justify-content:center;margin-top:36px"><div class="chip">chatgpt.com</div><div class="chip">claude.ai</div><div class="chip">gemini.google.com</div><div class="chip">gmail.com</div></div></div></div>"""),
+"3-highlight-rewrite": ("انتخاب کن، <b>هایلایت</b> کن، یا بازنویسی کن", "هایلایت می‌ماند. بازنویسی با کلید خودتان است.", """
 <div class="win" style="right:64px;left:64px;height:400px"><div class="bar"><i></i><i></i><i></i><span>example.com/article</span></div>
 <div class="body">یکی از مهم‌ترین اصول طراحی برای زبان فارسی، <mark>توجه به جهت متن و انتخاب فونتی است که در اندازه‌های کوچک هم خوانا بماند.</mark> بسیاری از سایت‌های انگلیسی این موضوع را در نظر نمی‌گیرند و متن فارسی در آن‌ها ناخوانا می‌شود.<br><br>
 <div class="tb" style="margin-right:120px"><span class="on">هایلایت</span><span>بهبود</span><span>ترجمه</span><span>خلاصه</span><span>دستور</span></div><br>
 در ادامه‌ی مقاله، <mark style="background:#a7e8c3">راهکارهای عملی</mark> برای بهبود تجربه‌ی خواندن بررسی می‌شود.</div></div>"""),
-"3-ai-helper": ("دستیار هوش مصنوعی <b>برای متن فارسی</b>", "متن را انتخاب کنید؛ بهبود، ترجمه، خلاصه یا اصلاح دستور", """
-<div class="win" style="right:64px;left:64px;height:400px"><div class="bar"><i></i><i></i><i></i><span>example.com/draft</span></div>
-<div class="body"><mark style="background:#cfe0ff">من دیروز رفتم به بازار و خیلی چیز ها خریدم که لازم نبود.</mark><br>
-<div class="tb"><span>هایلایت</span><span class="on">بهبود</span><span>ترجمه</span><span>خلاصه</span><span>دستور</span></div>
-<div class="card"><small>نتیجه‌ی بهبود</small>دیروز به بازار رفتم و چیزهای زیادی خریدم که اصلاً لازم نبودند.</div></div></div>"""),
-"4-private": ("با کلید API <b>خودتان</b>، بدون حساب و ردیابی", "متن فقط با کلیک شما و مستقیم به ارائه‌دهنده‌ی انتخابی شما ارسال می‌شود", """
+"4-any-site": ("فقط چت‌بات نیست. <b>هر سایتی</b>", "نامه، شبکه اجتماعی، مقاله، و گفتگو با هوش مصنوعی", """
+<div class="win" style="right:64px;width:360px;height:400px"><div class="tag good" style="right:24px">جیمیل</div><div class="bar"><i></i><i></i><i></i></div><div class="body" style="font-size:18px">موضوع: جلسه فردا<br><br>سلام، لطفاً فایل را قبل از جلسه بفرستید.</div></div>
+<div class="win" style="right:460px;width:360px;height:400px"><div class="tag good" style="right:24px">مقاله</div><div class="bar"><i></i><i></i><i></i></div><div class="body" style="font-size:18px">خواندن فارسی در صفحه‌های انگلیسی، با فونت و جهت درست.</div></div>
+<div class="win" style="left:64px;width:360px;height:400px"><div class="tag good" style="right:24px">گفتگو</div><div class="bar"><i></i><i></i><i></i></div><div class="body" style="font-size:18px">پاسخ مدل هم راست‌چین و با فونت فارسی دیده می‌شود.</div></div>"""),
+"5-private": ("کلید خودتان. <b>بدون حساب.</b>", "متن فقط وقتی خودتان بخواهید، مستقیم به ارائه‌دهنده‌ای که انتخاب کرده‌اید می‌رود.", """
 <div class="win" style="right:64px;left:64px;height:400px"><div class="bar"><i></i><i></i><i></i><span>تنظیمات دستخط</span></div>
 <div class="body"><div style="font-weight:700;margin-bottom:8px">ارائه‌دهنده‌ی هوش مصنوعی</div>
 <div class="chips"><div class="chip" style="background:#e34234;color:#fff;border-color:#e34234">Anthropic</div><div class="chip">OpenAI</div><div class="chip">OpenRouter</div><div class="chip">Gemini</div><div class="chip">DeepSeek</div><div class="chip">Groq</div><div class="chip">Ollama</div><div class="chip">OpenAI-compatible</div></div>

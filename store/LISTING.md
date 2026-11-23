@@ -1,17 +1,46 @@
 # Store listing copy (Chrome Web Store, Edge Add-ons, AMO)
 
-**Name:** Dastkhat (دستخط)
-**Category:** Productivity (Chrome/Edge) · Language Support (AMO)
-**Summary (≤132 chars):** Persian reading & writing helper: RTL + Persian fonts on any site, highlights, and AI rewrite/translate.
+The package name and summary below are already in `src/manifest.json`. Chrome shows that name on the store card and on `chrome://extensions`. The toolbar tooltip stays `Dastkhat` (`action.default_title`).
 
-**Description:**
-Dastkhat makes the web comfortable for Persian readers and writers.
-- Persian mode: automatic RTL direction and a Persian font for Persian text, per page or for auto-enabled domains (ChatGPT, Claude, Gemini and more).
-- Highlights: select text, highlight it, and it is restored when you return.
-- AI helper: improve, translate, summarize or fix grammar of selected text, using YOUR own API key and provider (Anthropic, OpenAI, OpenRouter, Gemini, DeepSeek, Groq, Ollama, or any OpenAI-compatible endpoint).
-- Private: no accounts, no analytics, no servers of ours. Open source (MIT).
+**Name (40 / 45):** Dastkhat | دستخط — فونت فارسی و راست‌چین
+**Category:** Accessibility (Chrome/Edge) · Language Support (AMO)
+**Summary (71 / 132):** فونت فارسی و راست‌چین هر سایت، هایلایت و بازنویسی. ساده، روی همین صفحه.
+
+**Description** (paste into the store dashboard; the manifest only carries the summary):
+
+```
+دستخط وب را برای خواندن و نوشتن فارسی مرتب می‌کند.
+
+• راست‌چین و فونت فارسی، روی همین صفحه یا سایت‌هایی که انتخاب می‌کنید
+• هایلایت متن، که دفعه بعد سر جایش است
+• بازنویسی، ترجمه، خلاصه و نگارش روی متن انتخاب‌شده، با کلید خودتان
+• بدون حساب و بدون آمارگیری. کد باز است.
+
+Dastkhat makes any page comfortable in Persian: RTL and a Persian font, highlights that stay, and rewrite or translate on the text you select. You bring your own API key. No account, no analytics.
 
 Source: https://github.com/dastyar-io/dastkhat-browser-extension
+```
+
+## Screenshots
+
+Five frames, 1280×800. Generate them with `python3 store/tools/screenshots/build.py`. Upload in this order. The first frame is the one search results show.
+
+1. `1-persian-mode.png` — before/after, «هر صفحه‌ای، خوانا و راست‌چین»
+2. `2-one-switch.png` — one switch for this site
+3. `3-highlight-rewrite.png` — highlight and rewrite on a selection
+4. `4-any-site.png` — not only chatbots
+5. `5-private.png` — your key, no account
+
+## Dashboard edits (not in the zip)
+
+Chrome Web Store → the item → Store listing:
+
+1. **Category:** Accessibility. Leave the package name as uploaded. Do not type a longer title over it.
+2. **Description:** paste the block above. Do not add a changelog or a request for stars.
+3. **Language:** add Persian (`fa`) as a listing language if the dashboard offers it, with the same Persian description. Keep English as the second block already inside the description.
+4. **Screenshots:** delete old ones, upload the five PNGs from `store/screenshots/` in the order above.
+5. **Privacy:** Website content is collected only when the user runs an AI action, sent only to the provider they configured, not sold, not used for unrelated purposes. Link `PRIVACY.md`.
+6. Leave the promotional tile empty until a 440×280 tile exists. A weak tile is worse than none.
 
 ## Permission justifications (paste into the store forms)
 - **storage:** saves settings, highlights and the user's AI provider config locally.

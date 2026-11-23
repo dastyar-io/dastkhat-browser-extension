@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Dastkhat",
+  "name": "Dastkhat | دستخط — فونت فارسی و راست‌چین",
   "version": "0.4.0",
-  "description": "Persian reading & writing helper: RTL + Persian fonts on any site, highlights, and AI rewrite/translate.",
+  "description": "فونت فارسی و راست‌چین هر سایت، هایلایت و بازنویسی. ساده، روی همین صفحه.",
   "permissions": [
     "storage",
     "activeTab",
