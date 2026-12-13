@@ -64,10 +64,15 @@ const DASTKHAT_PROVIDERS = [
   { id: "dash0", name: "Dash0", hosts: ["dash0.com"], isNew: true },
   { id: "zerve", name: "Zerve", hosts: ["zerve.ai"], isNew: true, guess: true },
   { id: "sakana", name: "Sakana Chat", hosts: ["chat.sakana.ai"], isNew: true, guess: true },
+  { id: "google", name: "Google", hosts: ["google.com"], isNew: true },
+  { id: "youtube", name: "YouTube", hosts: ["youtube.com"], isNew: true },
+  { id: "telegram", name: "Telegram", hosts: ["web.telegram.org", "telegram.org"], isNew: true },
+  { id: "instagram", name: "Instagram", hosts: ["instagram.com"], isNew: true },
+  { id: "x", name: "X (Twitter)", hosts: ["x.com", "twitter.com"], isNew: true },
   // Vivado AMD: I don't know which host serves this; add it in Settings once you do.
 ];
 
-const DASTKHAT_PROVIDERS_VERSION = 2;
+const DASTKHAT_PROVIDERS_VERSION = 3;
 
 // True if `host` equals one of `domains` or is a subdomain of one.
 function dastkhatHostMatches(host, domains) {

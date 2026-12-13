@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- YouTube captions no longer flash the default font before the chosen font is applied.
+
+### Added
+- Google, YouTube, Telegram, Instagram and X are enabled by default (Arena was already listed).
+
 ### Changed
 - Reorganized the source into `src/` (by feature) and `assets/`; the build output is unchanged.
 - Shortened the manifest description to fit the 132-character store limit.

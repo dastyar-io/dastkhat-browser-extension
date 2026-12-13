@@ -526,11 +526,26 @@
       (document.head || document.documentElement).appendChild(el);
     }
     const color = /^#[0-9a-f]{6}$/i.test(settings.highlightColor || "") ? settings.highlightColor : "#ffe066";
-    el.textContent = ":root{--dastkhat-hl:" + color + ";}" + (persianModeActive ? (settings.customCss || "") : "");
+    el.textContent =
+      ":root{--dastkhat-hl:" + color + ";}" +
+      (persianModeActive ? youtubeCaptionCss() + (settings.customCss || "") : "");
+  }
+
+  // YouTube renders captions as short-lived dynamic nodes. Styling them from the
+  // throttled MutationObserver let the default font show first (font flash), so a
+  // plain stylesheet rule covers them from the first frame instead.
+  function youtubeCaptionCss() {
+    if (!/(^|\.)youtube\.com$/.test(location.hostname)) return "";
+    const font = DASTKHAT_FONTS[settings.font] || DASTKHAT_FONTS.dastkhat_bar;
+    return (
+      ".ytp-caption-segment,.caption-visual-line,.captions-text,.ytp-caption-window-container .caption-window{font-family:'" +
+      font.family + "',Tahoma,sans-serif !important;}"
+    );
   }
 
   function setPersianMode(active) {
     persianModeActive = active;
+    if (active) injectFont(settings.font); // load the font before the first caption appears
     applyUserStyle();
     if (faToggleEl) faToggleEl.classList.toggle("dastkhat-fa-active", active);
     if (active) {
