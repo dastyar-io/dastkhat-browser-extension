@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-25
+
 ### Added
 - Form autofill with person and company profiles. It recognizes Persian and English fields, fills a form in one click, and learns from the forms you submit. Off until you create a profile.
 - Unit tests for the autofill rules (`npm test`).

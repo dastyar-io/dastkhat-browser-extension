@@ -14,9 +14,10 @@ The package name and summary below are already in `src/manifest.json`. Chrome sh
 • راست‌چین و فونت فارسی، روی همین صفحه یا سایت‌هایی که انتخاب می‌کنید
 • هایلایت متن، که دفعه بعد سر جایش است
 • بازنویسی، ترجمه، خلاصه و نگارش روی متن انتخاب‌شده، با کلید خودتان
+• پر کردن فرم با پروفایل شخصی یا شرکت، که از فرم‌های خودتان کامل‌تر می‌شود و فقط در مرورگر می‌ماند
 • بدون حساب و بدون آمارگیری. کد باز است.
 
-Dastkhat makes any page comfortable in Persian: RTL and a Persian font, highlights that stay, and rewrite or translate on the text you select. You bring your own API key. No account, no analytics.
+Dastkhat makes any page comfortable in Persian: RTL and a Persian font, highlights that stay, rewrite or translate on the text you select, and form filling from profiles that stay in your browser. You bring your own API key. No account, no analytics.
 
 Source: https://github.com/dastyar-io/dastkhat-browser-extension
 ```

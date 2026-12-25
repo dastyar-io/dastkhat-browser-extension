@@ -1,6 +1,6 @@
 {
   "name": "dastkhat",
-  "version": "0.4.0",
+  "version": "0.6.0",
   "description": "Persian reading & writing helper for Chrome, Edge and Firefox: RTL, Persian fonts, highlights and AI rewrite/translate.",
   "private": true,
   "type": "module",
