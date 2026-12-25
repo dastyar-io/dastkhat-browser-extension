@@ -43,12 +43,12 @@ Chrome Web Store → the item → Store listing:
 6. Leave the promotional tile empty until a 440×280 tile exists. A weak tile is worse than none.
 
 ## Permission justifications (paste into the store forms)
-- **storage:** saves settings, highlights and the user's AI provider config locally.
+- **storage:** saves settings, highlights, autofill profiles and the user's AI provider config locally.
 - **activeTab:** lets the popup read/toggle Persian mode on the current tab.
 - **favicon (Chromium only):** shows site icons in the settings page.
-- **Host access `<all_urls>`:** content script must run on any site to apply RTL/fonts/highlights; background worker calls the AI endpoint the user configures (arbitrary user-chosen host).
+- **Host access `<all_urls>`:** content script must run on any site to apply RTL/fonts/highlights and fill forms; background worker calls the AI endpoint the user configures (arbitrary user-chosen host).
 - **Remote code:** none. All code and fonts are bundled.
-- **Data usage:** selected text is sent only to the user-configured AI provider on explicit click. Declare "Website content" collection, not sold, not used for unrelated purposes; link PRIVACY.md.
+- **Data usage:** selected text is sent only to the user-configured AI provider on explicit click. Declare "Website content" collection, not sold, not used for unrelated purposes; link PRIVACY.md. Autofill profiles (names, contact details) are stored on the device only and never transmitted by the extension; check whether the store form also wants "Personally identifiable information" declared.
 
 ## Required assets (you must create)
 - Screenshots: 1280×800 (min 1, up to 5) · Small promo tile 440×280 (Chrome) · Marquee 1400×560 (optional)

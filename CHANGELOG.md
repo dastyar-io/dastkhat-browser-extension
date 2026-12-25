@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- Form autofill with person and company profiles. It recognizes Persian and English fields, fills a form in one click, and learns from the forms you submit. Off until you create a profile.
+- Unit tests for the autofill rules (`npm test`).
+
 ### Fixed
 - YouTube captions no longer flash the default font before the chosen font is applied.
 

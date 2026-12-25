@@ -28,9 +28,9 @@ const VERSION = manifest.version;
 // so manifest.json, the HTML pages and the scripts keep simple relative paths.
 const FILES = [
   "background/background.js",
-  "content/content.js", "content/content.css",
-  "shared/defaults.js", "shared/fonts.js", "shared/providers.js",
-  "options/options.html", "options/options.js",
+  "content/content.js", "content/content.css", "content/autofill.js",
+  "shared/defaults.js", "shared/fonts.js", "shared/providers.js", "shared/profiles.js",
+  "options/options.html", "options/options.js", "options/profiles-panel.js",
   "popup/popup.html", "popup/popup.js",
 ];
 
@@ -66,7 +66,7 @@ function targetManifest(target) {
   if (target === "firefox") {
     m.permissions = m.permissions.filter((p) => p !== "favicon"); // Chromium-only
     delete m.minimum_chrome_version;
-    m.background = { scripts: ["providers.js", "defaults.js", "background.js"] };
+    m.background = { scripts: ["providers.js", "defaults.js", "profiles.js", "background.js"] };
     m.browser_specific_settings = {
       gecko: {
         id: "dastkhat@dastkhat.app",

@@ -21,6 +21,7 @@ RTL and Persian fonts on any site, highlights, and AI rewrite/translate with you
 - **Persian mode:** automatic RTL, alignment and a Persian font on pages and inputs, per page or auto-enabled on chosen domains (ChatGPT, Claude, Gemini and many more).
 - **Highlights:** select text, highlight it, and it is restored when you come back.
 - **AI writing helper:** Improve, Translate, Summarize and Grammar on selected text or in input fields, using your own key (Anthropic, OpenAI, OpenRouter, Gemini, DeepSeek, Groq, Ollama or any OpenAI-compatible endpoint).
+- **Form autofill:** keep profiles for people and companies and fill Persian or English forms in one click. Profiles learn from the forms you submit and stay in your browser.
 - **Private by design:** no telemetry, no accounts, no remote code. See [PRIVACY.md](PRIVACY.md).
 
 ## Install

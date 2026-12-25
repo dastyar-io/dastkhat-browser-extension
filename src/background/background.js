@@ -4,7 +4,7 @@
 
 // Chromium runs this as a service worker (needs importScripts); Firefox runs it as an
 // event page with the scripts listed in manifest.background.scripts.
-if (typeof importScripts === "function") importScripts("providers.js", "defaults.js");
+if (typeof importScripts === "function") importScripts("providers.js", "defaults.js", "profiles.js");
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === "dastkhat_ai_request") {
@@ -21,9 +21,40 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
   if (msg.type === "dastkhat_open_options") {
-    chrome.runtime.openOptionsPage();
+    if (msg.panel === "profiles") chrome.tabs.create({ url: chrome.runtime.getURL("options.html#profiles") });
+    else chrome.runtime.openOptionsPage();
+  }
+  if (msg.type === "dastkhat_profiles") {
+    // Web pages' content scripts may only report use and learning; editing is for our own pages.
+    const ownPage = String(sender.url || "").startsWith(chrome.runtime.getURL(""));
+    if (!ownPage && !PAGE_PROFILE_OPS.has(msg.op.op)) return;
+    changeProfiles(msg.op).then(sendResponse, () => sendResponse({}));
+    return true;
   }
 });
+
+// Every profile write runs here, one at a time, so tabs and frames never overwrite each other.
+const PAGE_PROFILE_OPS = new Set(["used", "learn", "map", "block", "forget"]);
+let profileQueue = Promise.resolve();
+function changeProfiles(op) {
+  const run = () =>
+    new Promise((resolve, reject) => {
+      chrome.storage.local.get([PROFILES_KEY], (r) => {
+        try {
+          const { data, result } = profileApply(r[PROFILES_KEY], op, Date.now());
+          chrome.storage.local.set({ [PROFILES_KEY]: data }, () => {
+            if (chrome.runtime.lastError) reject(new Error(chrome.runtime.lastError.message));
+            else resolve(result);
+          });
+        } catch (err) {
+          reject(err);
+        }
+      });
+    });
+  const next = profileQueue.then(run);
+  profileQueue = next.catch(() => {});
+  return next;
+}
 
 async function handleAiRequest({ action, text }) {
   const settings = await getSettings();

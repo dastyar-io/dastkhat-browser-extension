@@ -332,6 +332,31 @@
   .mini-btn.del:hover { background: var(--danger-bg); color: var(--danger); }
   .mini-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
+  /* Autofill profiles */
+  button.secondary.pf-add { min-height: 42px; }
+  .pf-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 14px; }
+  .pf-tab { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 10px; font-weight: 600; background: var(--surface); }
+  .pf-tab svg { width: 18px; height: 18px; color: var(--muted); }
+  .pf-tab:hover { background: var(--hover); }
+  .pf-tab[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .pf-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  input[type="text"].pf-name { width: auto; flex: 1; min-width: 160px; max-width: 340px; font-size: 16px; font-weight: 800; }
+  .pf-acts { display: flex; align-items: center; gap: 16px; }
+  .pf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .pf-field.wide { grid-column: 1 / -1; }
+  .pf-field .lbl { margin-block: 0 6px; }
+  .pf-field input[dir="ltr"] { text-align: left; }
+  .pf-src { color: var(--muted); font-size: 11.5px; margin-block-start: 4px; }
+  .pf-alts { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 6px; }
+  .pf-alt { display: inline-flex; align-items: center; max-width: 100%; border: 1px dashed var(--border); border-radius: 8px; font-size: 12px; }
+  .pf-alt button { all: unset; cursor: pointer; padding: 2px 8px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pf-alt button + button { flex: none; color: var(--muted); }
+  .pf-alt button:hover { color: var(--accent); }
+  .pf-alt button:focus-visible { outline: 2px solid var(--focus); border-radius: 8px; }
+  .pf-custom { margin-block-start: 22px; padding-block-start: 18px; border-block-start: 1px solid var(--border); }
+  @media (max-width: 1100px) { .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .pf-grid { grid-template-columns: 1fr; } .pf-custom { flex-wrap: wrap; } }
+
   /* Coming soon */
   .announce { border-style: dashed; background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
   .announce-body { display: flex; gap: 14px; align-items: flex-start; padding: 20px 24px; }
@@ -384,6 +409,9 @@
         </button>
         <button data-panel="appearance">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.8 2-1.8 0-1.4-1.2-1.7-1.2-2.9 0-.9.7-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg>تنظیمات ظاهری
+        </button>
+        <button data-panel="profiles">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.4-1.6 1.6-2.4 3-2.4s2.6.8 3 2.4"/><path d="M15 10h3M15 14h3"/></svg>پر کردن فرم
         </button>
         <button data-panel="ai">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg>هوش مصنوعی
@@ -567,6 +595,60 @@
         </div>
       </section>
 
+      <!-- پر کردن فرم -->
+      <section class="panel" id="panel-profiles" data-title="پر کردن فرم">
+        <div class="page-head">
+          <h1>پر کردن فرم</h1>
+          <div class="row">
+            <button class="secondary pf-add" type="button" data-type="person">+ پروفایل شخصی</button>
+            <button class="secondary pf-add" type="button" data-type="company">+ پروفایل شرکت</button>
+          </div>
+        </div>
+
+        <div class="card" id="pfEmpty" hidden>
+          <div class="soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.4-1.6 1.6-2.4 3-2.4s2.6.8 3 2.4"/><path d="M15 10h3M15 14h3"/></svg>
+            <h3>هنوز پروفایلی ندارید</h3>
+            <p>یک پروفایل شخصی یا شرکت بسازید تا فرم‌ها با آن پر شوند.<br />از آن پس، اطلاعات فرم‌هایی که می‌فرستید هم در پروفایل ذخیره می‌شود. می‌توانید یادگیری را خاموش کنید.</p>
+          </div>
+        </div>
+
+        <div id="pfMain" hidden>
+          <div class="pf-tabs" id="pfTabs" role="group" aria-label="پروفایل‌ها"></div>
+          <div class="card">
+            <div class="card-head head-row">
+              <input type="text" id="pfName" class="pf-name" maxlength="60" aria-label="نام پروفایل" />
+              <div class="pf-acts">
+                <label class="toggle"><input type="radio" id="pfActive" /> پیش‌فرض</label>
+                <button class="mini-btn del" id="pfDelete" type="button">حذف پروفایل</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="pf-grid" id="pfFields"></div>
+              <form class="row pf-custom" id="pfCustom" autocomplete="off">
+                <input type="text" id="pfCustomLabel" placeholder="عنوان فیلد دیگر" aria-label="عنوان فیلد دیگر" maxlength="50" />
+                <input type="text" id="pfCustomValue" placeholder="مقدار" aria-label="مقدار" />
+                <button class="secondary" type="submit">افزودن</button>
+              </form>
+              <small class="note" id="pfStatus" role="status" aria-live="polite"></small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>یادگیری و حریم خصوصی</h3></div>
+          <div class="card-body">
+            <label class="toggle"><input type="checkbox" id="pfEnabled" /> نمایش دکمه‌ی پر کردن در فرم‌ها</label>
+            <label class="toggle" style="margin-block-start:12px"><input type="checkbox" id="pfLearn" /> یادگیری از فرم‌هایی که می‌فرستید</label>
+            <small class="note">اطلاعات فقط در همین مرورگر و بدون رمزنگاری ذخیره می‌شود و به جایی فرستاده نمی‌شود. رمز عبور، کارت بانکی و کد یکبارمصرف هرگز ذخیره نمی‌شود. کد ملی و شماره شبا فقط وقتی ذخیره می‌شود که خودتان اینجا بنویسید. در پنجره‌ی ناشناس چیزی یاد گرفته نمی‌شود.</small>
+            <div id="pfBlocked" hidden>
+              <label class="lbl">سایت‌هایی که از آن‌ها یاد گرفته نمی‌شود</label>
+              <div class="chips" id="pfBlockedList" style="margin:0"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ۵. حساب کاربری -->
       <section class="panel" id="panel-account" data-title="حساب کاربری">
         <h1>حساب کاربری</h1>
@@ -588,6 +670,8 @@
 <script src="fonts.js"></script>
 <script src="providers.js"></script>
 <script src="defaults.js"></script>
+<script src="profiles.js"></script>
 <script src="options.js"></script>
+<script src="profiles-panel.js"></script>
 </body>
 </html>

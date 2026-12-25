@@ -23,7 +23,9 @@
         "fonts.js",
         "providers.js",
         "defaults.js",
-        "content.js"
+        "profiles.js",
+        "content.js",
+        "autofill.js"
       ],
       "css": [
         "content.css"

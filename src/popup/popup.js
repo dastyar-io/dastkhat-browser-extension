@@ -63,6 +63,54 @@ function render(pageKey) {
   });
 }
 
+// ---------- Autofill ----------
+const PROFILE_ICONS = {
+  person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+  company: '<path d="M5 21V4h9v17M14 9h5v12M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/>',
+};
+
+function openProfiles() {
+  chrome.tabs.create({ url: chrome.runtime.getURL("options.html#profiles") });
+  window.close();
+}
+
+function renderFill(tab, host, available) {
+  profilesLoad((data) => {
+    const list = $("fillList");
+    list.textContent = "";
+    $("fillMsg").textContent = "";
+    $("fillLearnRow").hidden = !(data.enabled && data.learn && data.profiles.length && host && available);
+    $("fillLearn").checked = !data.blockedHosts.includes(host);
+    if (!data.profiles.length) {
+      $("fillMsg").textContent = "برای پر کردن خودکار فرم‌ها، اول یک پروفایل شخصی یا شرکت بسازید.";
+      return;
+    }
+    if (!data.enabled) {
+      $("fillMsg").textContent = "پر کردن فرم در تنظیمات خاموش است.";
+      return;
+    }
+    const first = profileDefault(data, host, []);
+    [first, ...data.profiles.filter((p) => p !== first)].forEach((p) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.disabled = !available;
+      b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${PROFILE_ICONS[p.type] || PROFILE_ICONS.person}</svg>`;
+      const name = document.createElement("span");
+      name.textContent = p.name;
+      b.appendChild(name);
+      b.addEventListener("click", () => {
+        chrome.tabs.sendMessage(tab.id, { type: "dastkhat_autofill_fill", profileId: p.id }, (r) => {
+          const n = !chrome.runtime.lastError && r ? r.filled : 0;
+          $("fillMsg").textContent = n ? `${fa(n)} فیلد پر شد.` : "در این صفحه فیلد خالی‌ای برای این پروفایل پیدا نشد.";
+        });
+      });
+      list.appendChild(b);
+    });
+  });
+}
+
+$("fillEdit").addEventListener("click", openProfiles);
+
 $("settingsLink").addEventListener("click", () => chrome.runtime.openOptionsPage());
 
 loadSettingsUi();
@@ -93,7 +141,10 @@ chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     });
   });
 
+  $("fillLearn").addEventListener("change", (e) => profilesSend({ op: "block", host, on: !e.target.checked }));
+
   chrome.tabs.sendMessage(tab.id, { type: "dastkhat_get_state" }, (resp) => {
+    renderFill(tab, host, !chrome.runtime.lastError);
     if (chrome.runtime.lastError) {
       // Content script not present on this page (e.g. chrome:// pages).
       faSwitch.disabled = true;

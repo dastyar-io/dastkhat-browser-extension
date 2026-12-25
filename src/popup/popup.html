@@ -86,6 +86,24 @@
     border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; background: var(--surface);
   }
 
+  /* Autofill */
+  .fill { display: flex; flex-direction: column; gap: 8px; }
+  .fill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fill-list button {
+    all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; max-width: 100%;
+    border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; font-weight: 600;
+  }
+  .fill-list button:hover { background: var(--hover); }
+  .fill-list button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .fill-list button:disabled { opacity: .5; cursor: not-allowed; }
+  .fill-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fill-list svg { color: var(--muted); }
+  .fill-learn { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); cursor: pointer; }
+  .fill-learn input { accent-color: var(--accent); margin: 0; }
+  .fill-msg { margin: 0; font-size: 12px; color: var(--muted); }
+  .fill-msg:empty { display: none; }
+  [hidden] { display: none !important; }
+
   /* Highlights */
   .section-head { display: flex; align-items: center; gap: 8px; margin-block-start: 4px; }
   .section-head h2 { margin: 0; font-size: 14px; font-weight: 800; }
@@ -136,6 +154,16 @@
       </label>
     </div>
 
+    <section class="fill" id="fillBox">
+      <div class="section-head">
+        <h2>پر کردن فرم</h2>
+        <button class="clear-btn" id="fillEdit" type="button">پروفایل‌ها</button>
+      </div>
+      <div class="fill-list" id="fillList"></div>
+      <label class="fill-learn" id="fillLearnRow" hidden><input type="checkbox" id="fillLearn" /> یادگیری در این سایت</label>
+      <p class="fill-msg" id="fillMsg" role="status"></p>
+    </section>
+
     <div class="section-head">
       <h2>هایلایت‌ها</h2>
       <span class="count" id="count">۰</span>
@@ -146,6 +174,7 @@
 
   <script src="providers.js"></script>
   <script src="defaults.js"></script>
+  <script src="profiles.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

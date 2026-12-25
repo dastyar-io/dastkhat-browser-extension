@@ -471,10 +471,10 @@ function scheduleSave() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveSettings, 350);
 }
-document.addEventListener("input", (e) => { if (!e.target.closest("#hlSearch")) scheduleSave(); });
-document.addEventListener("change", scheduleSave);
+document.addEventListener("input", (e) => { if (!e.target.closest("#hlSearch, #panel-profiles")) scheduleSave(); });
+document.addEventListener("change", (e) => { if (!e.target.closest("#panel-profiles")) scheduleSave(); });
 document.addEventListener("click", (e) => {
-  if (e.target.closest("#nav, #hlGroups, .page-head")) return;
+  if (e.target.closest("#nav, #hlGroups, .page-head, #panel-profiles")) return;
   if (e.target.closest("button, .swatch")) scheduleSave();
 });
 
